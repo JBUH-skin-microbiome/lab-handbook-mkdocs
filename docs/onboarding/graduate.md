@@ -8,7 +8,7 @@ permalink: /onboarding/graduate/
 
 # 대학원 입학 안내
 
-2024년 8월 29일 업데이트 자료 입니다. 주요한 정보는 최신 공지를 다시 확인해 주세요.
+대학원 지원 관련 공고는, 학교 홈페이지 내의 최신 글을 확인해 주세요. 
 {: .note }
 
 
@@ -18,10 +18,14 @@ permalink: /onboarding/graduate/
 
 - 기초 프로그래밍 공부(R, Linux)
 - 기초 통계 공부
-
+- 추천 학습 자료
+    - [슬기로운 통계생활, R로 배우는 통계, 인프런](https://www.inflearn.com/course/r%EB%A1%9C-%EB%B0%B0%EC%9A%B0%EB%8A%94-%ED%86%B5%EA%B3%84-1?cid=325132&srsltid=AY6E962VWwpW3lvyrYUsMIYhfGTPtfL2G3BmacpXgmUqgeg3icypisH3)
+    - ADsP
+    - 빅데이터분석기사
+  
 ### 대학원 지원
 
-#### 제출 서류 (2023 기준)
+#### 제출 서류
 
 - 지원서 (원서 접수 후 인터넷 출력하여 구비 서류와 함께 지원학과 제출)
 - 수학계획서
@@ -153,10 +157,3 @@ permalink: /onboarding/graduate/
 - 구비서류
     - 차량등록증
     - (본인 명의 차가 아닐 시) 가족관계 증명서
-
----
-
-원문 
-
-[대학원생 안내 노션 원문](https://app.notion.com/p/wait-a-minute/Tip-for-Graduate-student-f3dc1e532bf942e2ba73eb2e6f80e899)
-[신규 구성원 체크리스트 노션 원문](https://app.notion.com/p/wait-a-minute/Check-lists-for-Newbie-52d575145f554f44bdc4764a51314804) 

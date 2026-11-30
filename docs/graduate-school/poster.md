@@ -62,16 +62,12 @@ permalink: /graduate-school/poster/
 
 - [Better Posters](https://betterposters.blogspot.com/) : 학술 포스터에 대한 모든 것을 다루는 블로그
 
-#### 추천 글
 
+
+## 3. 참고자료
 - [betterposters.blogspot.com](https://betterposters.blogspot.com/2024/09/spin-me-right-round-like-record.html)
 - [Link roundup for October 2023](https://betterposters.blogspot.com/2023/10/link-roundup-for-october-2023.html)
 - [Critique: Got water?](https://betterposters.blogspot.com/2025/08/critique-got-water.html)
-
----
-
-## 3. 참고자료
-
 - [Posters - Internet of Things Research](https://pin.it/5qsGuLMKn)
 - [How to make a scientific poster](https://fourwaves.com/blog/how-to-make-a-scientific-poster/)
 - [Research Guides: Creating an Academic Poster: Tips and Tricks](https://libguides.tru.ca/academicposters/size)

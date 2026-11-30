@@ -79,6 +79,14 @@ permalink: /graduate-school/poster/
 - [Scientific Case Study Poster Template (391710)](https://designtemplateplace.com/product/scientific-case-study-poster-template-391710)
 - [Scientific Case Study Poster Template (388522)](https://designtemplateplace.com/product/scientific-case-study-poster-template-388522)
 
+### 마이크로바이옴 포스터 예시
+
+- [Microbiome meta-analysis: Meta-analysis reveals a universal microbiome signature for colorectal cancer](https://www.embl.org/about/info/course-and-conference-office/wp-content/uploads/SelinPekel_EMBL_human_microbiome_symposium_2025_compressed-scaled.jpg)
+- [Storytelling layout: Impact of Combination Antiretroviral Therapy on the Gut Microbiome](https://www.embl.org/about/info/course-and-conference-office/wp-content/uploads/ADCI_ART_poster_final_blurred_compressed-scaled.jpg)
+- [Bioinformatics workflow: Advancing FAIR meta-analyses with q2-fondue](https://f1000research.com/posters/12-989)
+- [Shotgun metagenomics: Oxford Nanopore metagenomics poster](https://nanoporetech.com/api/assets/f/196663/x/bab5136c15/poster-apps-metagenomics.pdf)
+- [EMBL Human Microbiome 수상 포스터 모음](https://www.embl.org/about/info/course-and-conference-office/2023/10/best-poster-prizes-at-the-human-microbiome/)
+
 ---
 
 ## 4. 연구실 포스터 양식

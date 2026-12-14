@@ -8,11 +8,6 @@ permalink: /projects/nextflow/what-is-nextflow/
 
 # Nextflow란?
 
-- 작성자: 김소연
-- 원문: [Nextflow 알아보기 (Bioinfo_newbie)](https://bio-kcs.tistory.com/entry/Nextflow-%EC%95%8C%EC%95%84%EB%B3%B4%EA%B8%B0)
-
-!!! note "작성 중"
-    블로그 원문을 옮기는 중입니다. `TODO` 표시가 있는 곳은 아직 내용이나 이미지가 들어가지 않은 부분입니다.
 
 ## 1. Workflow manager가 필요한 이유
 

@@ -142,7 +142,7 @@ Google에 따르면 Gmail, YouTube, Google 검색까지 Google의 모든 제품�
 | 지원 OS | 제한 없음 | Linux만 (Mac/Windows 불가) |
 | 속도 | 기준 | 빠르고 가벼움 (VM보다 훨씬 효율적) |
 
-## 4. 왜 Singularity인가?
+## 4. 왜 Singularity인가? {#singularity}
 
 참고 영상: [Singularity introduction (YouTube)](https://www.youtube.com/watch?v=9015kJyMBcw)
 
@@ -177,7 +177,7 @@ Google에 따르면 Gmail, YouTube, Google 검색까지 Google의 모든 제품�
 | `singularity pull` | 원격 저장소에서 `.sif` 파일을 내려받기 |
 | `singularity build` | 새 컨테이너 이미지 빌드 (관리자용) |
 
-연구실 서버에서 실제로 사용하는 방법은 [연구실 내 Nextflow 사용해보기 › 환경 세팅](lab-usage.md#setup)을 참고한다.
+직접 실행해 보는 실습은 [Nextflow 공부하기 › 컨테이너 직접 실행해 보기](study.md#container)를, 연구실 공용 컨테이너 위치와 권한은 [연구실 내 Nextflow 사용해보기 › 환경 세팅](lab-usage.md#setup)을 참고한다.
 
 ## 5. nf-core
 

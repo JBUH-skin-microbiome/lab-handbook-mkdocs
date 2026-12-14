@@ -214,43 +214,10 @@ whoami   # ksy
 id       # uid=1003(ksy) gid=1003(ksy) groups=1003(ksy),10(wheel),1009(Student) ...
 ```
 
-### 2) 이미지 빌드 & Pull
+!!! tip "컨테이너 실습"
+    이미지를 pull하고 실행해 보는 실습은 [Nextflow 공부하기 › 컨테이너 직접 실행해 보기](study.md#container)에 있다.
 
-!!! warning
-    root나 labadmin으로 로그인하지 말고, `sudo su`도 실행하지 마세요.
-    컨테이너 관리는 관리자만 합니다.
-
-```bash
-# 방법 1: library에서 빌드 (관리자 계정 전용; 실행하지 말고 참고만)
-$ sudo su labadmin
-$ singularity build lolcow.sif library://sylabs-jms/testing/lolcow
-
-# 방법 2: 미리 빌드된 이미지 pull (일반 사용자도 가능)
-$ singularity pull library://lolcow
-# → 현재 디렉토리에 lolcow_latest.sif 생성
-```
-
-### 3) 컨테이너 실행
-
-```bash
-# 이미지 직접 실행 (기본 명령어 실행)
-$ ./lolcow_latest.sif
- ______________________________
-< Tue Apr 21 10:57:08 KST 2026 >
- ------------------------------
-        \   ^__^
-         \  (oo)\_______
-            (__)\       )\/\
-                ||----w |
-                ||     ||
-
-# exec: 컨테이너 안에서 특정 명령어 실행
-$ singularity exec lolcow_latest.sif whoami
-ksy
-# → 컨테이너 안에서도 '나'로 실행된다 (Docker와의 큰 차이점)
-```
-
-### 4) 공용 컨테이너 요청
+### 2) 공용 컨테이너 요청
 
 새 소프트웨어가 필요하면 서버에 직접 설치하지 말고 **공용 컨테이너로 요청**한다.
 관리자가 검토한 뒤 `/data/software/singularity/`에 세팅해 연구실 전체가 함께 쓴다.
@@ -266,7 +233,7 @@ ksy
 - 요청자 (Requester): 이름
 ```
 
-### 5) Nextflow 실행 환경
+### 3) Nextflow 실행 환경
 
 <!-- TODO: Nextflow 설치/모듈 경로, Java 버전, NXF_SINGULARITY_CACHEDIR 등 캐시 설정 (nf-core/mag 글의 캐시 권한 문제 내용) -->
 

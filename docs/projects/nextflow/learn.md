@@ -1,25 +1,26 @@
 ---
 layout: default
-title: Nextflow 공부하기
+title: Nextflow 배우기
 parent: Nextflow 가이드
 nav_order: 2
-permalink: /projects/nextflow/study/
+permalink: /projects/nextflow/learn/
 ---
 
-# Nextflow 공부하기
+# Nextflow 배우기
 
 이 페이지 순서대로 보면 됩니다.
 
 1. 용어를 익힌다.
-2. 작은 예제로 Nextflow가 어떻게 돌아가는지 본다.
-3. 연구실 서버에서 Singularity 컨테이너를 직접 받아 실행해 본다.
-4. 공식 튜토리얼로 깊이 공부한다.
+2. 파이프라인의 구성 요소(module, subworkflow, workflow)를 이해한다.
+3. local 모듈과 nf-core 모듈의 차이를 안다.
+4. 작은 예제로 Nextflow가 어떻게 돌아가는지 본다.
+5. 연구실 서버에서 Singularity 컨테이너를 직접 받아 실행해 본다.
+6. 공식 튜토리얼로 깊이 공부한다.
 
 ## 1. Nextflow 용어 {#terms}
 
 | 용어 | 뜻 |
 |---|---|
-| **Pipeline / Workflow** | 분석 단계 전체를 연결한 흐름. `.nf` 파일(보통 `main.nf`)에 작성한다 |
 | **Process** | 분석 한 단계. 입력(`input`), 출력(`output`), 실행할 명령어(`script`)로 이루어진다. 예: FastQC 1번 실행 |
 | **Channel** | process 사이로 데이터(파일, 값)를 흘려보내는 통로. 샘플 하나하나가 channel의 원소가 된다 |
 | **Operator** | channel을 가공하는 함수. 예: `map`, `filter`, `collect`, `view` |
@@ -37,7 +38,47 @@ permalink: /projects/nextflow/study/
     - `-resume`, `-profile`, `-c`, `-params-file`처럼 **하이픈 하나**는 Nextflow 자체 옵션이다.
     - `--input`, `--outdir`처럼 **하이픈 둘**은 파이프라인 파라미터(params)다.
 
-## 2. Nextflow 기초 {#basics}
+## 2. 기본적인 구성 요소 이해하기 {#components}
+
+nf-core는 파이프라인을 아래 단위로 나누어 부른다.
+
+| 단위 | 뜻 | 예 |
+|---|---|---|
+| **Module** | 더 이상 쪼갤 수 없는 기능 단위. 도구 하나를 실행한다 (process 하나에 해당) | FastQC로 품질 검사 |
+| **Subworkflow** | 여러 module을 연결한 묶음. 최소 두 개의 module로 이루어진다 | FastQC·MultiQC 품질 검사 + Cutadapt 전처리를 묶은 "NGS 전처리" subworkflow |
+| **Component** | module과 subworkflow를 함께 가리키는 말 | |
+| **Workflow** | 하나 이상의 입력을 받아 출력까지 이어지는 end-to-end 파이프라인. `.nf` 파일(보통 `main.nf`)에 작성한다 | nf-core/ampliseq, nf-core/mag |
+
+참고: [nf-core terminology](https://nf-co.re/docs/community/terminology)
+
+## 3. local 모듈과 nf-core 모듈 {#modules}
+
+Nextflow의 큰 장점은 **nf-core**에 있다.
+module을 각자 따로 만드는 대신 공용 module을 공유하므로, 필요한 module을 바로 가져다 쓸 수 있다.
+현재 제공되는 module은 [nf-co.re/modules](https://nf-co.re/modules)에서 찾아볼 수 있다.
+
+Nextflow 개발진 세미나에서 권하는 순서는 다음과 같다.
+
+1. 쓰려는 도구를 먼저 **nf-core module에서 찾아본다.** 있으면 `nf-core modules install`로 파이프라인에 추가한다.
+
+    ```bash
+    nf-core modules install fastqc
+    ```
+
+2. nf-core에 원하는 module이 **없을 때만 local module을 만든다.**
+
+| 구분 | nf-core module | local module |
+|---|---|---|
+| 만드는 사람 | nf-core 커뮤니티 (검토·테스트됨) | 나 / 연구실 |
+| 가져오는 법 | `nf-core modules install <도구>` | 직접 작성 |
+| 저장 위치 | `modules/nf-core/` | `modules/local/` |
+
+참고:
+
+- [nf-core bytesize 6: DSL2 – using modules in pipelines](https://nf-co.re/events/2021/bytesize-6-dsl2-using-modules-pipelines/)
+- [nf-core: Creating components](https://nf-co.re/docs/developing/components/creating-components)
+
+## 4. Nextflow 기초 {#basics}
 
 ### 1) 가장 작은 파이프라인
 
@@ -109,7 +150,7 @@ outdir: results
 nextflow run <pipeline> -profile singularity -params-file params.yaml -resume
 ```
 
-## 3. 컨테이너 직접 실행해 보기 {#container}
+## 5. 컨테이너 직접 실행해 보기 {#container}
 
 Nextflow는 `-profile singularity`로 실행하면 각 process를 Singularity 컨테이너 안에서 돌린다.
 그 전에 연구실 서버에서 컨테이너를 직접 받아 실행해 보자. 개념은 [Nextflow란? › 왜 Singularity인가?](what-is-nextflow.md#singularity)를 참고한다.
@@ -152,7 +193,7 @@ ksy
 
 연구실 공용 컨테이너 위치와 권한 확인은 [연구실 내 Nextflow 사용해보기 › 환경 세팅](lab-usage.md#setup)을 참고한다.
 
-## 4. 공식 튜토리얼 {#official-training}
+## 6. 공식 튜토리얼 {#official-training}
 
 Nextflow 공식 교육 사이트: **[training.nextflow.io](https://training.nextflow.io/latest/)**
 

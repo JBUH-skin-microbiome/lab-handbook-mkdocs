@@ -177,7 +177,7 @@ Google에 따르면 Gmail, YouTube, Google 검색까지 Google의 모든 제품�
 | `singularity pull` | 원격 저장소에서 `.sif` 파일을 내려받기 |
 | `singularity build` | 새 컨테이너 이미지 빌드 (관리자용) |
 
-직접 실행해 보는 실습은 [Nextflow 공부하기 › 컨테이너 직접 실행해 보기](study.md#container)를, 연구실 공용 컨테이너 위치와 권한은 [연구실 내 Nextflow 사용해보기 › 환경 세팅](lab-usage.md#setup)을 참고한다.
+직접 실행해 보는 실습은 [Nextflow 배우기 › 컨테이너 직접 실행해 보기](learn.md#container)를, 연구실 공용 컨테이너 위치와 권한은 [연구실 내 Nextflow 사용해보기 › 환경 세팅](lab-usage.md#setup)을 참고한다.
 
 ## 5. nf-core
 

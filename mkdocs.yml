@@ -168,7 +168,7 @@ nav:
     - Nextflow 가이드:
       - projects/nextflow/index.md
       - Nextflow란?: projects/nextflow/what-is-nextflow.md
-      - Nextflow 공부하기: projects/nextflow/study.md
+      - Nextflow 배우기: projects/nextflow/learn.md
       - 연구실 내 Nextflow 사용해보기: projects/nextflow/lab-usage.md
 - 대학원:
   - graduate-school/index.md

@@ -215,7 +215,7 @@ id       # uid=1003(ksy) gid=1003(ksy) groups=1003(ksy),10(wheel),1009(Student) 
 ```
 
 !!! tip "컨테이너 실습"
-    이미지를 pull하고 실행해 보는 실습은 [Nextflow 공부하기 › 컨테이너 직접 실행해 보기](study.md#container)에 있다.
+    이미지를 pull하고 실행해 보는 실습은 [Nextflow 배우기 › 컨테이너 직접 실행해 보기](learn.md#container)에 있다.
 
 ### 2) 공용 컨테이너 요청
 

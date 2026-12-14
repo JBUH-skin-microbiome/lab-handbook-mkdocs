@@ -165,7 +165,11 @@ nav:
     - qPCR: tutorials/dry-lab/qpcr.md
     - Culture: tutorials/dry-lab/culture.md
     - Sequencing: tutorials/dry-lab/sequencing.md
-    - Nextflow 가이드: projects/nextflow.md
+    - Nextflow 가이드:
+      - projects/nextflow/index.md
+      - Nextflow란?: projects/nextflow/what-is-nextflow.md
+      - Nextflow tutorial 공부하기: projects/nextflow/tutorial.md
+      - 연구실 내 Nextflow 사용해보기: projects/nextflow/lab-usage.md
 - 대학원:
   - graduate-school/index.md
   - 학사 일정: graduate-school/calendar.md

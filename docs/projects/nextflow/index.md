@@ -1,0 +1,24 @@
+---
+layout: default
+title: Nextflow 가이드
+parent: Dry lab
+grand_parent: 실험 및 분석 SOP
+nav_order: 7
+has_children: true
+permalink: /projects/nextflow/
+---
+
+# Nextflow 가이드
+
+연구실에서 Nextflow 기반 분석 파이프라인을 이해하고 직접 실행해 보기 위한 안내입니다.
+
+## 순서
+
+1. [Nextflow란?](what-is-nextflow.md) — 워크플로 매니저와 컨테이너 개념
+2. [Nextflow tutorial 공부하기](tutorial.md) — 공식 튜토리얼 안내
+3. [연구실 내 Nextflow 사용해보기](lab-usage.md) — 연구실 파이프라인, reference, 환경 세팅, 실행 예제
+
+## 참고 자료
+
+- [Harvard_Workflow management introduction_2024](https://informatics.fas.harvard.edu/workshops/short-trainings/workflow-managers/Workflow_managers.pdf)
+- [Nextflow tutorial](https://mahesh-panchal.github.io/nextflow-novice/02-language/index.html)

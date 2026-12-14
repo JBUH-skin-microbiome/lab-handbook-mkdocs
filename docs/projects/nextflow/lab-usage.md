@@ -111,6 +111,7 @@ nextflow run KitHubb/amplicon_16S_qiime_nf -r v0.1.0 \
 | [amplicon_16S_qiime_nf](https://github.com/KitHubb/amplicon_16S_qiime_nf) | 16S rRNA amplicon (V1V3, V3V4) | GitHub `KitHubb/amplicon_16S_qiime_nf` |
 | nf-core/mag | Shotgun metagenome (assembly, MAG) | <!-- TODO: 서버 경로 --> |
 | nf-core/taxprofiler | Shotgun metagenome (taxonomic profiling) | `/data/software/nextflow/taxprofiler-2.0.1/` |
+| nf-core/funcscan | MAG 기능 분석 (ARG, Virulence factor) | `nf-core/funcscan -r 4.0.0` |
 
 ### amplicon_16S_qiime_nf {#amplicon-16s-qiime-nf}
 
@@ -158,6 +159,124 @@ nextflow run /data/software/nextflow/taxprofiler-2.0.1/main.nf \
     --run_profile_standardisation \
     -resume
 ```
+
+### nf-core/funcscan (ARG·VF) {#nf-core-funcscan}
+
+- 원문: [[Update] nf-core/funscan Setup for ARG and VF Screening (26.11.12)](https://bio-kcs.tistory.com/entry/Update-nf-corefunscan-for-ARG-VF-261112)
+- 목적: Skin metagenome의 기능 연구. 항생제 내성 유전자(ARG)와 독성인자(VF)를 찾는다.
+- 대상: 고세균과 세균만 해당한다.
+
+!!! warning "입력은 MAG(fasta)만"
+    funcscan은 **MAG(assembly 결과 fasta)에만** 적용된다. read 기반 분석은 [nf-core/taxprofiler](#nf-core-taxprofiler)를 사용한다.
+
+**사용 도구**
+
+| 도구 | 버전 | DB | 입력 | 출력 / 특징 |
+|---|---|---|---|---|
+| ABRicate | 1.0.1 | VFDB | MAG (fasta) | Virulence gene |
+| AMRFinderPlus | 4.0.23 | AMRFinderPlus DB | MAG (fasta) | AMR gene, drug class, mutation. 신뢰도가 높은 AMR 분석 도구 |
+| RGI | 6.0.5 | CARD | MAG (fasta) / protein | 조금 더 포괄적인 AMR 분석 |
+| hAMRonization | 1.1.9 | – | 위 도구 결과 | 전체 결과 표준화 |
+
+컨테이너 이미지 위치: `/data/software/cache/singularity/ksy/`
+
+추가할 수 있는 도구 (아직 이미지를 받지 않음):
+
+- **DeepARG**: 딥러닝 기반 항생제 내성 유전자 예측
+- **fARGene**: HMM 기반 신규·원거리 AMR 유전자 탐색
+- **CAZyme**: 탄수화물·glycan 분해 효소 탐색
+- **InterProScan**: 단백질 domain, family 기반 annotation
+
+**1) Samplesheet**
+
+```csv title="funcscan_samplesheet.csv"
+sample,fasta
+MAG001,/path/to/MAG001.fasta
+MAG002,/path/to/MAG002.fasta
+MAG003,/path/to/MAG003.fasta
+```
+
+**2) 파라미터 YAML**
+
+```yaml title="params_minimal_pathogenic.yml"
+input: "/path/to/funcscan_samplesheet.csv"
+outdir: "/path/to/funcscan_results"
+
+# MAG 유전자 예측
+annotation_tool: "pyrodigal"
+save_annotations: true
+
+# 병원성 및 AMR 분석
+run_arg_screening: true
+
+# ABRicate + VFDB
+arg_skip_abricate: false
+arg_abricate_db_id: "vfdb"
+arg_abricate_minid: 80
+arg_abricate_mincov: 80
+
+# AMRFinderPlus
+arg_skip_amrfinderplus: false
+arg_amrfinderplus_db: "/data/Reference/funcscan/4.0.0/amrfinderplus/latest"
+arg_amrfinderplus_identmin: -1
+arg_amrfinderplus_coveragemin: 0.5
+arg_amrfinderplus_translationtable: 11
+arg_amrfinderplus_plus: true
+
+# RGI + CARD
+arg_skip_rgi: false
+arg_rgi_db: "/data/Reference/funcscan/4.0.0/card_rgi"
+arg_rgi_alignmenttool: "BLAST"
+arg_rgi_includeloose: false
+arg_rgi_includenudge: false
+arg_rgi_savejson: true
+
+# 우선 제외
+arg_skip_deeparg: true
+arg_skip_fargene: true
+
+# 통합 결과
+arg_hamronization_summarizeformat: "tsv"
+
+# DB를 결과에 중복 복사하지 않음
+save_db: false
+```
+
+**3) 실행**
+
+```bash
+nextflow run nf-core/funcscan \
+    -r 4.0.0 \
+    -profile singularity \
+    -c /path/to/low_resource.config \
+    -params-file params_minimal_pathogenic.yml \
+    -resume
+```
+
+<!-- TODO: low_resource.config 공용 위치 (원문: /data/home2/ksy/260527_BosanJin_Scalp_Shotgun/8_funcscan_pathogenic_setup/low_resource.config) -->
+
+??? tip "도구 하나만 쓰고 싶다면 (예: ABRicate + VFDB만)"
+
+    ```yaml
+    input: "/path/to/funcscan_samplesheet.csv"
+    outdir: "/path/to/results_abricate_vfdb"
+
+    annotation_tool: "pyrodigal"
+    save_annotations: true
+
+    run_arg_screening: true
+
+    arg_skip_abricate: false
+    arg_abricate_db_id: "vfdb"
+    arg_abricate_minid: 80
+    arg_abricate_mincov: 80
+
+    arg_skip_amrfinderplus: true
+    arg_skip_rgi: true
+    arg_skip_deeparg: true
+    arg_skip_fargene: true
+    arg_skip_argnorm: true
+    ```
 
 ## 3. Reference 및 Singularity 위치 {#locations}
 
@@ -230,6 +349,16 @@ nextflow run /data/software/nextflow/taxprofiler-2.0.1/main.nf \
 | MultiQC 1.27 | `/data/software/singularity/quay.io-biocontainers-multiqc-1.27--pyhdfd78af_0.img` |
 
 amplicon_16S_qiime_nf용 QC 설정 파일: `/data/software/singularity/amplicon_16S_qc.config` (위 FastQC·MultiQC 경로가 들어 있음)
+
+### nf-core/funcscan Database
+
+| DB | 위치 | 버전 / 비고 |
+|---|---|---|
+| VFDB (ABRicate) | `/data/Reference/funcscan/4.0.0/abricate_vfdb_setA_20261106/` | 2026-11-06 업데이트 (기존 2021), 4,891개 |
+| AMRFinderPlus DB | `/data/Reference/funcscan/4.0.0/amrfinderplus/latest/` | 2025-07-16.1 |
+| CARD (RGI) | `/data/Reference/funcscan/4.0.0/card_rgi/` | RGI의 AMR 유전자·내성 기전·variant 분석 |
+
+AMRFinderPlus 결과에는 AMR 유전자(bla, tet, erm, mec, van 등), 항생제 계열(beta-lactam, macrolide, tetracycline 등), identity·coverage·검출 방법, point mutation 기반 내성이 들어 있다.
 
 ### QIIME 2 Reference
 

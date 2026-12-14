@@ -231,7 +231,14 @@ nextflow run /data/software/nextflow/taxprofiler-2.0.1/main.nf \
 
 amplicon_16S_qiime_nf용 QC 설정 파일: `/data/software/singularity/amplicon_16S_qc.config` (위 FastQC·MultiQC 경로가 들어 있음)
 
-<!-- TODO: 그 밖의 공용 .sif 목록, QIIME2 classifier(.qza) 위치 -->
+### QIIME 2 Reference
+
+| 종류 | 위치 |
+|---|---|
+| QIIME 2 2025.7 classifier (Bacteria) | `/data/Reference/QIIME2-2025.7/Bacteria/` |
+| QIIME 2 amplicon 2025.7 이미지 | `/data/software/singularity/qiime2_amplicon_2025.7.sif` |
+
+<!-- TODO: 그 밖의 공용 .sif 목록 -->
 
 ### 참고: Nextflow 없이 Kraken2 / Bracken 실행하기
 
@@ -333,9 +340,7 @@ reads/
 printf 'sample-id\tgroup\nS01\tcontrol\nS02\ttreatment\n' > metadata.tsv
 ```
 
-**Classifier**: QIIME 2 amplicon 2025.7과 호환되는 classifier `.qza` (SILVA, GG2 등).
-
-<!-- TODO: 연구실 공용 classifier 경로 -->
+**Classifier**: QIIME 2 amplicon 2025.7과 호환되는 classifier `.qza` (SILVA, GG2 등). 연구실 공용 classifier는 `/data/Reference/QIIME2-2025.7/Bacteria/`에 있다.
 
 ### 2) `analysis.yml` 작성
 
@@ -345,7 +350,7 @@ printf 'sample-id\tgroup\nS01\tcontrol\nS02\ttreatment\n' > metadata.tsv
 region: V3V4                                   # V1V3 또는 V3V4
 reads: "/path/to/reads/*_{1,2}.fastq.gz"
 metadata: "/path/to/metadata.tsv"
-classifier: "/path/to/classifier.qza"
+classifier: "/data/Reference/QIIME2-2025.7/Bacteria/<classifier>.qza"
 outdir: "/path/to/results"
 run_label: "experiment01"
 trimm_optimal: true                            # 절단 길이 후보 비교

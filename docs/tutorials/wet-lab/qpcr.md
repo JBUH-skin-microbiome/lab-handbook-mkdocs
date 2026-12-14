@@ -1,12 +1,12 @@
 ---
 layout: default
-title: "PCR"
-parent: Dry lab
+title: "qPCR"
+parent: Wet lab
 grand_parent: 실험 및 분석 SOP
-nav_order: 1
-permalink: /tutorials/dry-lab/pcr/
+nav_order: 9
+permalink: /tutorials/wet-lab/qpcr/
 ---
 
-# PCR
+# qPCR
 
 작성 예정입니다.

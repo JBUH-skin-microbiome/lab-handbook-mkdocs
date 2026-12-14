@@ -158,18 +158,34 @@ nav:
     - Proteomics: tutorials/wet-lab/proteomics.md
     - Transcriptomics(Bulk): tutorials/wet-lab/transcriptomics-bulk.md
     - Transcriptomics(Single cell): tutorials/wet-lab/transcriptomics-single-cell.md
+    - PCR: tutorials/wet-lab/pcr.md
+    - DNA extraction: tutorials/wet-lab/dna-extraction.md
+    - qPCR: tutorials/wet-lab/qpcr.md
+    - Culture: tutorials/wet-lab/culture.md
+    - Sequencing: tutorials/wet-lab/sequencing.md
   - Dry lab:
     - tutorials/dry-lab/index.md
-    - PCR: tutorials/dry-lab/pcr.md
-    - DNA extraction: tutorials/dry-lab/dna-extraction.md
-    - qPCR: tutorials/dry-lab/qpcr.md
-    - Culture: tutorials/dry-lab/culture.md
-    - Sequencing: tutorials/dry-lab/sequencing.md
-    - Nextflow 가이드:
-      - projects/nextflow/index.md
-      - Nextflow란?: projects/nextflow/what-is-nextflow.md
-      - Nextflow 배우기: projects/nextflow/learn.md
-      - 연구실 내 Nextflow 사용해보기: projects/nextflow/lab-usage.md
+    - Microbiome:
+      - tutorials/dry-lab/microbiome/index.md
+      - Amplicon (Bacteria): tutorials/dry-lab/microbiome/amplicon-bacteria.md
+      - Amplicon (Fungi): tutorials/dry-lab/microbiome/amplicon-fungi.md
+    - Shotgun Metagenome:
+      - tutorials/dry-lab/shotgun/index.md
+      - Taxonomy classification: tutorials/dry-lab/shotgun/taxonomy-classification.md
+      - MAG construction: tutorials/dry-lab/shotgun/mag-construction.md
+      - Virulence factor: tutorials/dry-lab/shotgun/virulence.md
+      - AMP analysis: tutorials/dry-lab/shotgun/amp-analysis.md
+    - Transcriptomics:
+      - tutorials/dry-lab/transcriptomics/index.md
+      - Bulk RNA-seq: tutorials/dry-lab/transcriptomics/bulk-rna-seq.md
+      - scRNA-seq: tutorials/dry-lab/transcriptomics/scrna-seq.md
+    - Pipeline management:
+      - tutorials/dry-lab/pipeline-management/index.md
+      - Nextflow 가이드:
+        - projects/nextflow/index.md
+        - Nextflow란?: projects/nextflow/what-is-nextflow.md
+        - Nextflow 배우기: projects/nextflow/learn.md
+        - 연구실 내 Nextflow 사용해보기: projects/nextflow/lab-usage.md
 - 대학원:
   - graduate-school/index.md
   - 학사 일정: graduate-school/calendar.md

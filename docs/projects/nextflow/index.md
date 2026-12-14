@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Nextflow 가이드
-parent: Dry lab
-grand_parent: 실험 및 분석 SOP
-nav_order: 7
+parent: Pipeline management
+grand_parent: Dry lab
+nav_order: 1
 has_children: true
 permalink: /projects/nextflow/
 ---

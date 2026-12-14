@@ -77,7 +77,22 @@ def on_page_markdown(markdown, page, config, files):
     markdown = re.sub(r'\{\{\s*[\'"]([^\'"]+)[\'"]\s*\|\s*relative_url\s*\}\}', lambda m: url(m[1]), markdown)
     markdown = re.sub(r'https://jbuh-skin-microbiome.github.io/lab-handbook/([^\s)\"<>]*)',
                       lambda m: url('/' + m[1]), markdown, flags=re.I)
-    if SECTION_PAGES.get(src):
+    if SECTION_PAGES.get(src) and page.meta.get('full_toc'):
+        # Opt-in: list every descendant page as a nested table of contents.
+        markdown += '\n\n## 전체 목차\n\n'
+        def toc(section_src, depth, seen):
+            lines = []
+            for title, child in SECTION_PAGES.get(section_src, []):
+                child_src = child.file.src_uri
+                if child_src in seen:
+                    continue
+                target = posixpath.relpath(child_src, posixpath.dirname(src) or '.')
+                title = title.replace('[', r'\[').replace(']', r'\]')
+                lines.append('    ' * depth + f'- [{title}]({target})')
+                lines.extend(toc(child_src, depth + 1, seen | {child_src}))
+            return lines
+        markdown += '\n'.join(toc(src, 0, {src})) + '\n'
+    elif SECTION_PAGES.get(src):
         markdown += '\n\n## 관련 문서\n\n'
         for title, child in SECTION_PAGES[src]:
             target = posixpath.relpath(child.file.src_uri, posixpath.dirname(src) or '.')

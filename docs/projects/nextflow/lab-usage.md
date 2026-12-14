@@ -8,20 +8,124 @@ permalink: /projects/nextflow/lab-usage/
 
 # 연구실 내 Nextflow 사용해보기
 
-!!! note "작성 중"
-    블로그 원문을 옮기는 중입니다. `TODO` 표시가 있는 곳은 아직 내용이나 이미지가 들어가지 않은 부분입니다.
+연구실 서버에서 Nextflow 파이프라인을 처음 돌리는 **이용자**를 위한 안내입니다.
+Java, Nextflow, Singularity는 관리자가 서버에 공용으로 설치해 두었으므로, 이용자는 아래 설정만 하면 됩니다.
 
-## 1. 파이프라인 소개 {#pipelines}
+!!! note "작성 중"
+    `TODO` 표시가 있는 곳은 아직 내용이 들어가지 않은 부분입니다.
+
+## 1. 환경 세팅 {#setup}
+
+### 1) 그룹 확인
+
+공용 소프트웨어(`/data/software/`)는 **Student 그룹**만 사용할 수 있다. 내 계정이 그룹에 들어 있는지 확인한다.
+
+```bash
+id    # groups=... 1009(Student) 가 보이면 OK
+```
+
+Student 그룹이 없으면 관리자에게 추가를 요청한다.
+
+### 2) Java·Nextflow 경로 등록
+
+공용 설치 위치는 다음과 같다.
+
+| 소프트웨어 | 위치 |
+|---|---|
+| Java 17 | `/data/software/java/jdk-17.0.10-tem` |
+| Nextflow | `/data/software/nextflow/bin/nextflow` |
+
+아래 네 줄을 `~/.bashrc`에 추가하고 적용한다. **한 번만** 하면 된다.
+
+```bash
+cat >> ~/.bashrc <<'EOF'
+export JAVA_HOME=/data/software/java/jdk-17.0.10-tem
+export PATH=/data/software/nextflow/bin:$JAVA_HOME/bin:$PATH
+export NXF_VER=26.04.2
+EOF
+source ~/.bashrc
+```
+
+- `NXF_VER`는 연구실에서 쓰는 Nextflow 버전을 고정한다. 모두 같은 버전으로 돌려야 결과가 재현된다.
+
+### 3) 설치 확인
+
+```bash
+java -version       # 17.0.10
+nextflow -version   # 26.04.2 가 나오면 끝
+```
+
+!!! info "처음 한 번은 1–2분 걸립니다"
+    처음 실행할 때 Nextflow 본체(약 100 MB)를 내 홈의 `~/.nextflow`에 자동으로 내려받는다. 그다음부터는 바로 실행된다.
+
+### 4) Singularity 이미지 캐시 설정
+
+파이프라인은 처음 실행할 때 필요한 컨테이너 이미지를 내려받는다. 특히 QIIME 2 이미지는 용량이 크므로, 캐시 폴더를 정해 두면 다음 분석부터 다시 받지 않는다.
+
+```bash
+cat >> ~/.bashrc <<'EOF'
+export NXF_SINGULARITY_CACHEDIR=<캐시 경로>
+EOF
+source ~/.bashrc
+mkdir -p "$NXF_SINGULARITY_CACHEDIR"
+```
+
+<!-- TODO: 연구실 권장 캐시 경로 확정 (홈 폴더는 용량이 작으므로 /data 아래 권장) -->
+
+!!! tip
+    이미지 캐시는 이미지를 다시 받지 않게 해 줄 뿐이다. 끝난 분석 단계를 다시 쓰는 것은 `-resume`이 따로 담당한다.
+
+### 5) 테스트 실행
+
+실제 데이터 없이, 합성 FASTQ로 파이프라인과 컨테이너가 모두 동작하는지 확인한다.
+
+```bash
+mkdir -p ~/nf_test && cd ~/nf_test
+nextflow run KitHubb/amplicon_16S_qiime_nf -r v0.1.0 \
+    -profile test,singularity \
+    -c /data/software/singularity/amplicon_16S_qc.config
+```
+
+5개 작업(Cutadapt, FastQC, MultiQC, QIIME import, QIIME plugin 확인)이 모두 완료되면 환경 세팅이 끝난 것이다. 결과는 `results/primer-test/`에 생긴다.
+
+### 6) 공용 컨테이너 요청
+
+새 소프트웨어가 필요하면 서버에 직접 설치하지 말고 **공용 컨테이너로 요청**한다.
+관리자가 검토한 뒤 `/data/software/singularity/`에 세팅해 연구실 전체가 함께 쓴다.
+
+- 현재 관리자: KSY (관리 계정: labadmin)
+- 연구실 이메일 또는 Google Chat으로 아래 양식을 보낸다.
+
+```text
+[컨테이너 요청 / Container Request]
+- 소프트웨어 이름 (Software name): e.g., QIIME2, STAR, DeepVariant
+- 버전 (Version): e.g., 2025.7, 2.7.11
+- 참고 링크 (Reference/Docker Hub link): e.g., https://hub.docker.com/r/...
+- 요청자 (Requester): 이름
+```
+
+## 2. 파이프라인 소개 {#pipelines}
 
 | 파이프라인 | 데이터 | 위치 |
 |---|---|---|
-| qiime_amplicon_nf | Amplicon (16S / ITS) | KitHubb GitHub <!-- TODO: 저장소 링크 --> |
+| [amplicon_16S_qiime_nf](https://github.com/KitHubb/amplicon_16S_qiime_nf) | 16S rRNA amplicon (V1V3, V3V4) | GitHub `KitHubb/amplicon_16S_qiime_nf` |
 | nf-core/mag | Shotgun metagenome (assembly, MAG) | <!-- TODO: 서버 경로 --> |
 | nf-core/taxprofiler | Shotgun metagenome (taxonomic profiling) | `/data/software/nextflow/taxprofiler-2.0.1/` |
 
-### qiime_amplicon_nf {#qiime-amplicon-nf}
+### amplicon_16S_qiime_nf {#amplicon-16s-qiime-nf}
 
-<!-- TODO: 파이프라인 소개, 단계 그림 -->
+연구실에서 만든 Illumina paired-end 16S rRNA(V1V3, V3V4) 분석 파이프라인이다.
+
+**분석 흐름**
+
+```text
+FASTQ → FastQC/MultiQC → Cutadapt → FastQC/MultiQC → QIIME 2 import
+      → DADA2 (고정 길이 또는 절단 길이 후보 비교) → taxonomy → MAFFT/FastTree → diversity
+```
+
+- 도구는 모두 컨테이너로 실행되므로 서버에 따로 설치할 필요가 없다. QIIME 2는 amplicon 2025.7 이미지를 쓴다.
+- `trimm_optimal: true`이면 DADA2 forward/reverse 절단 길이 후보를 여러 개 돌려 보고, species 분류 비율 등으로 가장 높은 순위의 조합을 골라 다음 단계로 넘긴다.
+- 자세한 옵션은 저장소의 [README (한국어)](https://github.com/KitHubb/amplicon_16S_qiime_nf#korean)를 참고한다.
 
 ### nf-core/mag {#nf-core-mag}
 
@@ -55,7 +159,7 @@ nextflow run /data/software/nextflow/taxprofiler-2.0.1/main.nf \
     -resume
 ```
 
-## 2. Reference 및 Singularity 위치 {#locations}
+## 3. Reference 및 Singularity 위치 {#locations}
 
 ### Kraken2 Database
 
@@ -122,8 +226,12 @@ nextflow run /data/software/nextflow/taxprofiler-2.0.1/main.nf \
 |---|---|
 | Kraken2 2.1.5 | `/data/software/singularity/kraken2_2.1.5--pl5321h077b44d_0.sif` |
 | Bracken 3.1 | `/data/software/singularity/bracken_3.1--h9948957_0.sif` |
+| FastQC 0.12.1 | `/data/software/singularity/quay.io-biocontainers-fastqc-0.12.1--hdfd78af_0.img` |
+| MultiQC 1.27 | `/data/software/singularity/quay.io-biocontainers-multiqc-1.27--pyhdfd78af_0.img` |
 
-<!-- TODO: 그 밖의 공용 .sif 목록, Nextflow 설치 경로 -->
+amplicon_16S_qiime_nf용 QC 설정 파일: `/data/software/singularity/amplicon_16S_qc.config` (위 FastQC·MultiQC 경로가 들어 있음)
+
+<!-- TODO: 그 밖의 공용 .sif 목록, QIIME2 classifier(.qza) 위치 -->
 
 ### 참고: Nextflow 없이 Kraken2 / Bracken 실행하기
 
@@ -201,42 +309,89 @@ nextflow run /data/software/nextflow/taxprofiler-2.0.1/main.nf \
 - `-l S`: species level (genus는 `-l G`)
 - `-t 10`: 최소 read threshold
 
-## 3. 환경 세팅 {#setup}
+## 4. YAML 파일 작성 및 amplicon_16S_qiime_nf 실행 {#run-amplicon-16s-qiime-nf}
 
-- 원문: [[LAB/Tutorial] Singularity container for HPC](https://bio-kcs.tistory.com/entry/LABTutorial-Singularity-container-for-HPC)
+### 1) 입력 준비
 
-### 1) 그룹 확인
-
-`/data/software/singularity/`의 컨테이너는 **Student 그룹**에만 사용 권한이 있다. 내 계정이 그룹에 들어 있는지 확인한다.
-
-```bash
-whoami   # ksy
-id       # uid=1003(ksy) gid=1003(ksy) groups=1003(ksy),10(wheel),1009(Student) ...
-```
-
-!!! tip "컨테이너 실습"
-    이미지를 pull하고 실행해 보는 실습은 [Nextflow 배우기 › 컨테이너 직접 실행해 보기](learn.md#container)에 있다.
-
-### 2) 공용 컨테이너 요청
-
-새 소프트웨어가 필요하면 서버에 직접 설치하지 말고 **공용 컨테이너로 요청**한다.
-관리자가 검토한 뒤 `/data/software/singularity/`에 세팅해 연구실 전체가 함께 쓴다.
-
-- 현재 관리자: KSY (관리 계정: labadmin)
-- 연구실 이메일 또는 Google Chat으로 아래 양식을 보낸다.
+**FASTQ**: 샘플마다 R1/R2 한 쌍을 한 폴더에 둔다.
 
 ```text
-[컨테이너 요청 / Container Request]
-- 소프트웨어 이름 (Software name): e.g., QIIME2, STAR, DeepVariant
-- 버전 (Version): e.g., 2025.7, 2.7.11
-- 참고 링크 (Reference/Docker Hub link): e.g., https://hub.docker.com/r/...
-- 요청자 (Requester): 이름
+reads/
+  S01_1.fastq.gz
+  S01_2.fastq.gz
+  S02_1.fastq.gz
+  S02_2.fastq.gz
 ```
 
-### 3) Nextflow 실행 환경
+- 위 파일은 `reads: "/path/to/reads/*_{1,2}.fastq.gz"`로 지정하고, 샘플 ID는 `S01`, `S02`가 된다.
+- 파일명이 `_R1_001.fastq.gz` 형태면 `*_{R1,R2}_001.fastq.gz`를 쓴다.
+- CSV samplesheet(`--input`)는 쓰지 않는다.
 
-<!-- TODO: Nextflow 설치/모듈 경로, Java 버전, NXF_SINGULARITY_CACHEDIR 등 캐시 설정 (nf-core/mag 글의 캐시 권한 문제 내용) -->
+**Metadata**: 첫 열이 `sample-id`인 **탭 구분** 파일. 샘플 ID는 파일명에서 뽑은 ID와 정확히 같아야 한다.
 
-## 4. YAML 파일 작성 및 qiime_amplicon_nf 실행 {#run-qiime-amplicon-nf}
+```bash
+printf 'sample-id\tgroup\nS01\tcontrol\nS02\ttreatment\n' > metadata.tsv
+```
 
-<!-- TODO: params.yaml 예시, samplesheet 형식, 실행 명령어, 결과 폴더 구조 -->
+**Classifier**: QIIME 2 amplicon 2025.7과 호환되는 classifier `.qza` (SILVA, GG2 등).
+
+<!-- TODO: 연구실 공용 classifier 경로 -->
+
+### 2) `analysis.yml` 작성
+
+분석마다 폴더를 하나 만들고, 그 안에 `analysis.yml`을 작성한다. 경로는 모두 **절대 경로**로 쓴다.
+
+```yaml title="analysis.yml"
+region: V3V4                                   # V1V3 또는 V3V4
+reads: "/path/to/reads/*_{1,2}.fastq.gz"
+metadata: "/path/to/metadata.tsv"
+classifier: "/path/to/classifier.qza"
+outdir: "/path/to/results"
+run_label: "experiment01"
+trimm_optimal: true                            # 절단 길이 후보 비교
+taxonomy_label: SILVA
+taxonomy_confidence: 0.7
+diversity_enabled: true
+sampling_depth: 1000                           # 샘플 read 수를 보고 조정
+
+# 연구실 서버의 공용 QC 이미지
+fastqc_sif: "/data/software/singularity/quay.io-biocontainers-fastqc-0.12.1--hdfd78af_0.img"
+multiqc_sif: "/data/software/singularity/quay.io-biocontainers-multiqc-1.27--pyhdfd78af_0.img"
+```
+
+| 영역 | Forward primer (5′→3′) | Reverse primer (5′→3′) |
+|---|---|---|
+| V1V3 (기본값) | `AGAGTTTGATCCTGGCTCAG` | `ATTACCGCGGCTGCTGG` |
+| V3V4 | `CCTACGGGNGGCWGCAG` | `GACTACHVGGGTATCTAATCC` |
+
+다른 primer를 쓰려면 `primer_f`, `primer_r`를 YAML에 추가한다.
+
+### 3) 실행
+
+```bash
+cd /path/to/analysis_folder
+nextflow run KitHubb/amplicon_16S_qiime_nf -r v0.1.0 \
+    -profile singularity \
+    -params-file analysis.yml \
+    -work-dir /path/to/work \
+    -resume
+```
+
+- `-r v0.1.0`: 파이프라인 버전을 고정한다. 논문·보고서에는 이 버전을 기록한다.
+- 중간에 멈췄다면 **같은 폴더에서 같은 `-work-dir`로** 다시 실행하면 `-resume`이 끝난 단계를 건너뛴다.
+- 서버 자원(CPU, 메모리)을 줄이려면 `site.config`를 만들어 `-c site.config`로 넣는다 ([README 6절](https://github.com/KitHubb/amplicon_16S_qiime_nf#ko-resources) 참고).
+
+### 4) 결과 확인
+
+결과는 `outdir` 아래에 단계별로 생긴다.
+
+| 폴더 | 내용 |
+|---|---|
+| `01_raw_qc/`, `03_clean_qc/` | 필터 전·후 FastQC/MultiQC |
+| `02_cutadapt_q20/` | Primer 제거된 FASTQ, trimming 요약 |
+| `04_qiime2_import/` | Manifest, paired-end QZA, quality summary |
+| `05_dada2/` 또는 `05_trimm_optimal_*/` | DADA2 결과 (최적화 시 후보별 결과와 `selected/`) |
+| `06_taxonomy/` | `taxonomy_<LABEL>.qza`, `taxa-bar-plots_<LABEL>.qzv` |
+| `07_phylogeny/`, `08_diversity/` | 계통수, 다양성 분석 |
+
+`trimm_optimal: true`로 돌렸다면 `05_trimm_optimal_<LABEL>/selected/`의 `optimal_selection.tsv`에서 선택된 절단 길이를 확인한다.

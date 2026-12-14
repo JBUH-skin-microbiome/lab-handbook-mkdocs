@@ -17,6 +17,7 @@ permalink: /projects/nextflow/
 1. [Nextflow란?](what-is-nextflow.md) — 워크플로 매니저와 컨테이너 개념
 2. [Nextflow 배우기](learn.md) — 용어, 구성 요소, nf-core 모듈, 기초 예제, 컨테이너 실습, 공식 튜토리얼
 3. [연구실 내 Nextflow 사용해보기](lab-usage.md) — 이용자 환경 세팅, 연구실 파이프라인, reference 위치, amplicon_16S_qiime_nf 실행
+4. [연구실 지원 이미지](images.md) — 서버에 준비된 Singularity 이미지 목록 (QC, Amplicon, Taxonomy, Shotgun 기능 분석)
 
 ## 참고 자료
 

@@ -186,6 +186,7 @@ nav:
         - Nextflow란?: projects/nextflow/what-is-nextflow.md
         - Nextflow 배우기: projects/nextflow/learn.md
         - 연구실 내 Nextflow 사용해보기: projects/nextflow/lab-usage.md
+        - 연구실 지원 이미지: projects/nextflow/images.md
 - 대학원:
   - graduate-school/index.md
   - 학사 일정: graduate-school/calendar.md

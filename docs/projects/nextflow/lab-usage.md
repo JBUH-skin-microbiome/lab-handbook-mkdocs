@@ -58,22 +58,25 @@ nextflow -version   # 26.04.2 가 나오면 끝
 !!! info "처음 한 번은 1–2분 걸립니다"
     처음 실행할 때 Nextflow 본체(약 100 MB)를 내 홈의 `~/.nextflow`에 자동으로 내려받는다. 그다음부터는 바로 실행된다.
 
-### 4) Singularity 이미지 캐시 설정
+### 4) 공용 이미지 폴더 지정
 
-파이프라인은 처음 실행할 때 필요한 컨테이너 이미지를 내려받는다. 특히 QIIME 2 이미지는 용량이 크므로, 캐시 폴더를 정해 두면 다음 분석부터 다시 받지 않는다.
+연구실 서버에는 자주 쓰는 컨테이너 이미지를 미리 받아 두었다([연구실 지원 이미지](images.md)).
+아래 설정을 해 두면 Nextflow가 이미지를 **공용 폴더에서 먼저 찾고, 없을 때만** 내려받는다.
 
 ```bash
 cat >> ~/.bashrc <<'EOF'
-export NXF_SINGULARITY_CACHEDIR=<캐시 경로>
+export NXF_SINGULARITY_LIBRARYDIR=/data/software/singularity
 EOF
 source ~/.bashrc
-mkdir -p "$NXF_SINGULARITY_CACHEDIR"
 ```
 
-<!-- TODO: 연구실 권장 캐시 경로 확정 (홈 폴더는 용량이 작으므로 /data 아래 권장) -->
+!!! info "공용 폴더에 없는 이미지는?"
+    공용 폴더에 없는 이미지는 처음 실행할 때 내려받는다. 따로 지정하지 않으면 그 분석의 `work/` 폴더 안에 저장되어, work 폴더를 새로 쓸 때마다 다시 받는다.
+    자주 쓴다면 공용 컨테이너 요청(아래 6번)을 하거나, 내 캐시 폴더를 지정한다.
 
-!!! tip
-    이미지 캐시는 이미지를 다시 받지 않게 해 줄 뿐이다. 끝난 분석 단계를 다시 쓰는 것은 `-resume`이 따로 담당한다.
+    ```bash
+    export NXF_SINGULARITY_CACHEDIR=/path/to/my/singularity_cache
+    ```
 
 ### 5) 테스트 실행
 
@@ -339,16 +342,9 @@ nextflow run nf-core/funcscan \
 
 ### Singularity 이미지
 
-연구실 공용 컨테이너는 `/data/software/singularity/`에 있다.
+공용 이미지 전체 목록과 버전은 [연구실 지원 이미지](images.md)에 정리되어 있다.
 
-| 도구 | 이미지 |
-|---|---|
-| Kraken2 2.1.5 | `/data/software/singularity/kraken2_2.1.5--pl5321h077b44d_0.sif` |
-| Bracken 3.1 | `/data/software/singularity/bracken_3.1--h9948957_0.sif` |
-| FastQC 0.12.1 | `/data/software/singularity/quay.io-biocontainers-fastqc-0.12.1--hdfd78af_0.img` |
-| MultiQC 1.27 | `/data/software/singularity/quay.io-biocontainers-multiqc-1.27--pyhdfd78af_0.img` |
-
-amplicon_16S_qiime_nf용 QC 설정 파일: `/data/software/singularity/amplicon_16S_qc.config` (위 FastQC·MultiQC 경로가 들어 있음)
+amplicon_16S_qiime_nf용 QC 설정 파일: `/data/software/singularity/amplicon_16S_qc.config`
 
 ### nf-core/funcscan Database
 
@@ -488,9 +484,11 @@ taxonomy_confidence: 0.7
 diversity_enabled: true
 sampling_depth: 1000                           # 샘플 read 수를 보고 조정
 
-# 연구실 서버의 공용 QC 이미지
+# 연구실 서버의 공용 이미지 (연구실 지원 이미지 페이지 참고)
 fastqc_sif: "/data/software/singularity/quay.io-biocontainers-fastqc-0.12.1--hdfd78af_0.img"
 multiqc_sif: "/data/software/singularity/quay.io-biocontainers-multiqc-1.27--pyhdfd78af_0.img"
+cutadapt_sif: "/data/software/singularity/quay.io-biocontainers-cutadapt-5.2--py311hc303176_2.img"
+qiime_sif: "/data/software/singularity/qiime2_amplicon_2025.7.sif"
 ```
 
 | 영역 | Forward primer (5′→3′) | Reverse primer (5′→3′) |
